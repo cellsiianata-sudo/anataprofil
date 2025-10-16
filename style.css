@@ -1,0 +1,127 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #000; /* Tema hitam elegant */
+    color: #fff;
+    margin: 0;
+    padding: 0;
+    scroll-behavior: smooth; /* Animasi scroll smooth */
+}
+
+header {
+    background-color: #111; /* Hitam gelap */
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+}
+
+header nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+}
+
+header nav ul li {
+    margin: 0 15px;
+}
+
+header nav ul li a {
+    color: #FFD700; /* Emas untuk aksen */
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s ease, transform 0.3s ease; /* Animasi hover smooth */
+}
+
+header nav ul li a:hover {
+    color: #fff;
+    transform: scale(1.1); /* Efek zoom kecil */
+}
+
+main {
+    padding: 20px;
+}
+
+.section {
+    padding: 50px 20px;
+    text-align: center;
+    opacity: 0; /* Untuk animasi fade-in */
+    transition: opacity 0.5s ease-in, transform 0.5s ease-in;
+}
+
+.section.fade-in {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.about-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.about-content img {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%; /* Foto bulat */
+    border: 3px solid #FFD700;
+    margin-bottom: 20px;
+}
+
+.about-text {
+    max-width: 600px;
+}
+
+.skills-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.skill-card {
+    background-color: #1a1a1a; /* Hitam gelap */
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.skill-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 8px 20px rgba(255,215,0,0.4); /* Efek hover emas */
+}
+
+footer {
+    background-color: #111;
+    padding: 10px;
+    text-align: center;
+    margin-top: 50px;
+}
+
+/* Animasi untuk sections saat di-scroll (gunakan CSS untuk efek sederhana) */
+.section:target {
+    animation: fadeIn 0.5s ease-in forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsif */
+@media (max-width: 768px) {
+    header nav ul {
+        flex-direction: column;
+    }
+    
+    header nav ul li {
+        margin: 10px 0;
+    }
+}
